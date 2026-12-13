@@ -67,6 +67,53 @@ h1{font-size:28px;margin:8px 0 4px;letter-spacing:.5px}.hussain{max-width:160px;
 /* RBH KHATA BOOK v13 features */
 .feature{border:2px solid #ccc;border-radius:16px;background:#fff;padding:14px;margin:12px 0 14px;box-shadow:0 2px 5px rgba(0,0,0,.06)}.feature h2{font-size:19px;margin:0 0 8px}.feature-note{font-size:14px;color:#666;line-height:1.4;margin:0 0 10px}.feature label{display:block;font-size:14px;color:#555;margin:8px 0 5px}.feature input,.feature select{width:100%;min-height:44px;border:2px solid #ccc;border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;background:#fff}.filter-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,auto);gap:8px}.month-buttons{display:flex;gap:8px;margin:10px 0}.month-buttons .btn{flex:1;margin:0;text-align:center}.month-buttons .btn.active{background:#1b7a3d}.month-heading{font-size:15px;font-weight:800;margin:8px 0}.month-grid{display:grid;border:1px solid #e2dfd9;border-radius:10px;overflow:hidden}.month-grid>div{display:flex;justify-content:space-between;gap:12px;padding:9px 11px;border-bottom:1px solid #eee;font-size:14px}.month-grid>div:last-child{border:0}.month-grid .month-close{font-weight:800;background:#f6f4ef}.month-close b{color:#1b7a3d}.next-box{padding:12px 16px 14px;border-top:1px solid #eee}.next-title{font-size:14px;font-weight:800;color:#333;margin:0 0 8px}.next-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.next-actions .btn{margin:0}.next-saved{font-size:15px;font-weight:800;color:#1b7a3d;margin:0 0 8px}.next-help{font-size:12px;color:#666;margin:7px 0 0}.search-results{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}.search-result{list-style:none;background:#f6f4ef;border-radius:10px;padding:12px}.search-name{font-weight:700;margin-top:6px}.history-count{font-size:13px;color:#666;margin:8px 0}.history-empty{padding:14px;background:#f6f4ef;border-radius:10px;color:#666}.feature input[type=search]{min-width:0}@media(max-width:390px){.filter-row{grid-template-columns:1fr}}
 
+/* ===== v29: home stat card, big actions, payment screen ===== */
+.hstat{background:#111;color:#fff;border-radius:18px;padding:4px 18px;margin:0 0 14px;border:1px solid #b8923a}
+.hstat .hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #2a2a2a}
+.hstat .hrow:last-child{border-bottom:0}
+.hstat .hrow span{font-size:15px;opacity:.85}
+.hstat .hrow b{font-size:23px;font-weight:800;color:#e6c26a;white-space:nowrap}
+.hstat .hrow.recv b{color:#5fd08a}
+.hstat .hrow.net span{font-weight:700;opacity:1}
+.hstat .hrow.net b{font-size:27px}
+.hact{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+.hbtn{display:flex;align-items:center;gap:14px;width:100%;padding:13px 16px;border:1px solid #e6e2d9;border-radius:16px;background:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.hbtn .ic{width:44px;height:44px;flex:0 0 44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff;background:#1b7a3d}
+.hbtn .ic.pay{background:#111;color:#e6c26a}
+.hbtn .ic.his{background:#f1eee7;color:#111;border:1px solid #ddd7cc}
+.hbtn .tx b{display:block;font-size:17px;font-weight:800}
+.hbtn .tx small{display:block;font-size:13px;color:#7a756b;margin-top:2px}
+.sec-h{font-size:14px;font-weight:800;color:#5c574d;letter-spacing:.4px;margin:18px 0 8px}
+.parties .card{border:1px solid #e6e2d9;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.parties .party summary{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;padding:14px 16px}
+.parties .party summary::after{flex-basis:100%;font-size:12px;color:#9a948a}
+.parties .p-bal{text-align:right;flex:0 0 auto}
+.parties .p-bal small{font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+.parties .p-bal b{font-size:22px}
+.payov{position:fixed;inset:0;z-index:9999;background:#faf9f7;overflow:auto;padding:14px 16px 28px}
+.payov .phead{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.payov .pback{width:40px;height:40px;border-radius:12px;border:1px solid #ddd7cc;background:#fff;font-size:22px;line-height:1;cursor:pointer;color:#111}
+.payov .phead b{font-size:19px;flex:1}
+.payov .pclose{color:#a49e93;font-size:20px;background:none;border:0;padding:8px;cursor:pointer}
+.payov .pstep{font-size:13px;font-weight:700;color:#5c574d;margin:14px 0 8px;letter-spacing:.3px}
+.pchips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pchip{background:#fff;border:1.5px solid #ddd7cc;border-radius:14px;padding:10px 12px;text-align:left;font:inherit;cursor:pointer;color:inherit}
+.pchip b{display:block;font-size:15px}
+.pchip small{color:#7a756b;font-size:12px}
+.pchip.on{border-color:#1f6b3a;background:#eef6f0;box-shadow:0 0 0 1px #1f6b3a inset}
+.pamt{background:#111;color:#e6c26a;border-radius:16px;padding:14px 18px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 8px}
+.pamt .big{font-size:32px;font-weight:800;letter-spacing:.5px}
+.pamt .pdate{font-size:12px;color:#cfc7b6;white-space:nowrap}
+.pquick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pquick button,.pkey button{background:#fff;border:1px solid #ddd7cc;border-radius:12px;padding:10px 0;font:inherit;font-weight:700;cursor:pointer;color:#111}
+.pkey{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.pkey button{padding:13px 0;font-size:19px;border-color:#e3ded4}
+.pprev{margin:12px 0 0;background:#fff;border:1px dashed #c9c2b4;border-radius:14px;padding:11px 14px;font-size:14px;color:#3a352d}
+.pprev b{color:#1f6b3a}
+.pprev.err{border-color:#c0392b;color:#c0392b}
+.psave{width:100%;margin-top:12px;background:#1f6b3a;color:#fff;border:0;border-radius:16px;padding:17px 0;font-size:19px;font-weight:800;font-family:inherit;cursor:pointer}
+.pnote{text-align:center;color:#8d877c;font-size:12px;margin-top:8px}
+.p-body .wrow{padding:0 16px 16px}.p-body .next-box{border-top:1px solid #eee}
 </style></head>
 <body><main id="app"></main>
 <script>
@@ -105,11 +152,14 @@ function party(p,i){
  var h=rows.map(function(x){var e=x.e;return '<li><div class="h-top"><span>'+esc(e.date)+'</span><span class="h-type">'+L[e.type]+'</span></div><div class="h-amt">'+(sg(e)<0?'\u2212 ':'')+inr(e.amount)+'</div><div class="h-bal">'+(TR.balanceLabel||'Balance: ')+'<b'+(x.r===0?' class="clear"':'')+'>'+inr(x.r)+'</b>'+(x.r===0?' <span class="pill">\u2713 '+(TR.clearTick||'CLEAR')+'</span>':'')+'</div>'+(e.note?'<div class="h-note">'+esc(e.note)+'</div>':'')+(e.bill?'<button class="btn bill" data-src="bills/'+esc(e.bill)+'">'+(TR.viewBill||'View Bill')+'</button>':'')+'</li>'}).join('');
  var w='';if(p.phone){w='<div class="wrow"><button class="btn wa" data-k="purchase" data-i="'+i+'">'+(TR.waPurchase||'WhatsApp: Purchase')+'</button><button class="btn wa" data-k="payment" data-i="'+i+'">'+(TR.waPayment||'WhatsApp: Payment Done')+'</button>';if(b>0)w+='<a class="btn wa" target="_blank" rel="noopener" href="'+esc(wa(p,'Dear '+p.short+', your pending payment of '+inr(b)+' will be cleared within this week. Thank you for your patience.'+SIG))+'">'+(TR.waNeedTime||'WhatsApp: Need Time')+'</a>';w+='<a class="btn wa" target="_blank" rel="noopener" href="'+esc(wa(p,'Dear '+p.short+', your payment has been received in full. Your account is now clear (balance \u20B90). Thank you.'+SIG))+'">'+(TR.waClear||'WhatsApp: Hisaab Clear')+'</a><form class="amt" hidden data-i="'+i+'"><input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="'+(TR.amtPh||'Amount \u20B9')+'" aria-label="'+(TR.amtAria||'Amount')+'"><button class="btn" type="submit">'+(TR.go||'Go')+'</button><p class="amsg" hidden></p></form></div>'}
  var next=nextDates(),saved=next[p.name]||'',rem=b>0?'<section class="next-box"><p class="next-title">'+(TR.nextTitle||'Next payment date')+'</p>'+(saved?'<p class="next-saved">'+(TR.nextSaved||'Next payment: ')+esc(prettyDate(saved))+'</p>':'')+'<input type="date" aria-label="'+(TR.nextAria||'Next payment date for ')+esc(dname(p.name))+'" value="'+esc(saved)+'" data-next-input="'+i+'"><div class="next-actions"><button class="btn" type="button" data-next-save="'+i+'">'+(TR.saveDate||'Save date')+'</button>'+(saved?'<button class="btn" type="button" data-next-clear="'+i+'">'+(TR.clearDate||'Clear date')+'</button>':'')+'</div><p class="next-help">'+(TR.nextHelp||'Saved on this phone for your reference only. No supplier message is sent.')+'</p></section>':'';
- return '<div class="card">'+(p.phone?pend(p,i):'')+'<details class="party"><summary><span class="p-name"><span class="num">'+(i+1)+'</span>'+esc(dname(p.name))+'</span><span class="p-bal"><small>'+(TR.toPay||'To Pay')+'</small><b class="'+(b>0?'due':'clear')+'">'+inr(b)+'</b>'+(b===0?'<span class="pill">\u2713 '+(TR.clearTick||'CLEAR')+'</span>':'')+'</span></summary><div class="p-body"><div class="p-sum"><div><small>'+(TR.goodsReceived||'Goods Received')+'</small><b>'+inr(sum(p.entries,['opening','maal']))+'</b></div><div><small>'+(TR.paymentMade||'Payment Made')+'</small><b>'+inr(sum(p.entries,['payment']))+'</b></div><div><small>'+(TR.adjusted||'Adjusted')+'</small><b>'+inr(sum(p.entries,['kata']))+'</b></div><div><small>'+(TR.balanceSm||'Balance')+'</small><b>'+inr(b)+'</b></div></div><ol class="hist">'+h+'</ol></div></details>'+rem+w+'</div>'
+ return '<div class="card">'+(p.phone?pend(p,i):'')+'<details class="party"><summary><span class="p-name"><span class="num">'+(i+1)+'</span>'+esc(dname(p.name))+'</span><span class="p-bal"><small>'+(b<0?(LANG==='hi'?'लेना है':'Lena hai'):(TR.toPay||'To Pay'))+'</small><b class="'+(b>0?'due':'clear')+'">'+(b<0?inr(-b):inr(b))+'</b>'+(b===0?'<span class="pill">\u2713 '+(TR.clearTick||'CLEAR')+'</span>':'')+'</span></summary><div class="p-body"><div class="p-sum"><div><small>'+(TR.goodsReceived||'Goods Received')+'</small><b>'+inr(sum(p.entries,['opening','maal']))+'</b></div><div><small>'+(TR.paymentMade||'Payment Made')+'</small><b>'+inr(sum(p.entries,['payment']))+'</b></div><div><small>'+(TR.adjusted||'Adjusted')+'</small><b>'+inr(sum(p.entries,['kata']))+'</b></div><div><small>'+(TR.balanceSm||'Balance')+'</small><b>'+inr(b)+'</b></div></div><ol class="hist">'+h+'</ol>'+rem+w+'</div></details></div>'
 }
+var TRX={en:{gross:'Suppliers ko dena',recv:'Amin se lena',net:'Net (offset ke baad)',partiesH:'Vyapari',maal:'Naya maal',maalSub:'Supplier se maal aaya',pay:'Payment diya',paySub:'Vyapari ko paisa diya',his:'Hisaab dekho',hisSub:'Sab vyapari ka hisaab'},
+hi:{gross:'\u0938\u092a\u094d\u0932\u093e\u092f\u0930 \u0915\u094b \u0926\u0947\u0928\u093e',recv:'\u0905\u092e\u0940\u0928 \u0938\u0947 \u0932\u0947\u0928\u093e',net:'\u0928\u0947\u091f (\u090f\u0921\u091c\u0938\u094d\u091f \u0915\u0947 \u092c\u093e\u0926)',partiesH:'\u0935\u094d\u092f\u093e\u092a\u093e\u0930\u0940',maal:'\u0928\u092f\u093e \u092e\u093e\u0932',maalSub:'\u0938\u092a\u094d\u0932\u093e\u092f\u0930 \u0938\u0947 \u092e\u093e\u0932 \u0906\u092f\u093e',pay:'\u092a\u0947\u092e\u0947\u0902\u091f \u0926\u093f\u092f\u093e',paySub:'\u0935\u094d\u092f\u093e\u092a\u093e\u0930\u0940 \u0915\u094b \u092a\u0948\u0938\u093e \u0926\u093f\u092f\u093e',his:'\u0939\u093f\u0938\u093e\u092c \u0926\u0947\u0916\u094b',hisSub:'\u0938\u092c \u0935\u094d\u092f\u093e\u092a\u093e\u0930\u0940 \u0915\u093e \u0939\u093f\u0938\u093e\u092c'}};
+function tx(k){var o=TRX[LANG==='hi'?'hi':'en']||TRX.en;return o[k]||TRX.en[k]||k}
 function render(){
- var T=0;PARTIES.forEach(function(p){T+=bal(p.entries)});
- document.getElementById('app').innerHTML=BANNER+'<h1>'+(TR.appTitle||'RBH KHATA BOOK')+'</h1><p class="upd">'+(TR.updated||'Updated: ')+UPDATED+'</p><nav class="main-tabs" aria-label="Main sections"><button type="button" class="btn active" data-tab="home">'+(TR.tabHome||'Home')+'</button><button type="button" class="btn" data-tab="review">'+(TR.tabReview||'Monthly Review')+'</button></nav><section id="homeView"><section class="total"><small>'+(TR.totalPayable||'Total Payable')+'</small><b>'+inr(T)+'</b></section><div class="parties">'+PARTIES.map(party).join('')+'</div><section class="feature backup-feature"><h2>'+(TR.backupH||'Backup and export')+'</h2><p class="feature-note">'+(TR.backupNote1||'Encrypted backup uses the existing PIN. CSV export contains readable supplier and transaction details. Keep it private; anyone with the file can read it.')+'</p><div class="backup-actions"><button type="button" class="btn" data-export="backup">'+(TR.dlBackup||'Download encrypted backup')+'</button><button type="button" class="btn" data-export="csv">'+(TR.exportCsv||'Export CSV')+'</button></div><p class="next-help">'+(TR.backupNote2||'Backup is encrypted with the existing PIN and includes the salt needed for future recovery. Restore is not built yet; keep the encrypted copy and current app link safe. CSV is readable financial data, so store it privately.')+'</p></section></section><section id="reviewView" hidden><section class="feature"><h2>'+(TR.reviewH||'Monthly Review')+'</h2><p class="feature-note">'+(TR.reviewNote||'This month or last month: goods received, payments, adjustments and balances.')+'</p><div class="month-buttons"><button type="button" class="btn active" data-month="0">'+(TR.thisMonth||'This month')+'</button><button type="button" class="btn" data-month="-1">'+(TR.lastMonth||'Last month')+'</button></div><p id="monthLabel" class="month-heading"></p><label for="monthParty">'+(TR.supplierLbl||'Supplier')+'</label><select id="monthParty"><option value="all">'+(TR.allSuppliers||'All suppliers')+'</option>'+PARTIES.map(function(p){return '<option value="'+esc(p.name)+'">'+esc(dname(p.name))+'</option>'}).join('')+'</select><div id="monthRows" class="month-grid"></div><p class="next-help">'+(TR.reviewFoot||'Payments are shown as recorded; no cash or payment method is assumed.')+'</p></section><section class="feature"><h2>'+(TR.findH||'Find a ledger entry')+'</h2><p class="feature-note">'+(TR.findNote||'Search by amount, date, note or supplier; filter by purchase or payment. Search uses saved text only, no OCR.')+'</p><div class="filter-row"><input id="historySearch" type="search" placeholder="'+(TR.searchPh||'Amount, date, note or supplier')+'" autocomplete="off"><select id="historyKind" aria-label="'+(TR.filterAria||'Filter history type')+'"><option value="all">'+(TR.allEntries||'All entries')+'</option><option value="purchase">'+(TR.purchases||'Purchases')+'</option><option value="payment">'+(TR.paymentsF||'Payments')+'</option><option value="adjusted">'+(TR.adjustmentsF||'Adjustments')+'</option></select></div><p id="historyCount" class="history-count"></p><ol id="searchResults" class="search-results"></ol></section></section><p class="ver">v15 · <a href="#" id="lk">'+(TR.lock||'Lock')+'</a> · <a href="#" id="lg">'+(LANG==='hi'?'English':'हिंदी')+'</a></p>';refreshMonth();globalSearch();
+ var T=0,gross=0,recv=0;PARTIES.forEach(function(p){var pb=bal(p.entries);T+=pb;if(pb>0)gross+=pb;else recv-=pb});var net=T;
+ document.getElementById('app').innerHTML=BANNER+'<h1>'+(TR.appTitle||'RBH KHATA BOOK')+'</h1><p class="upd">'+(TR.updated||'Updated: ')+UPDATED+'</p><nav class="main-tabs" aria-label="Main sections"><button type="button" class="btn active" data-tab="home">'+(TR.tabHome||'Home')+'</button><button type="button" class="btn" data-tab="review">'+(TR.tabReview||'Monthly Review')+'</button></nav><section id="homeView"><section class="hstat"><div class="hrow"><span>'+tx('gross')+'</span><b>'+inr(gross)+'</b></div><div class="hrow recv"><span>'+tx('recv')+'</span><b>'+inr(recv)+'</b></div><div class="hrow net"><span>'+tx('net')+'</span><b>'+inr(net)+'</b></div></section><section class="hact"><button type="button" class="hbtn" data-hact="maal"><span class="ic">+</span><span class="tx"><b>'+tx('maal')+'</b><small>'+tx('maalSub')+'</small></span></button><button type="button" class="hbtn" data-hact="pay"><span class="ic pay">\u20B9</span><span class="tx"><b>'+tx('pay')+'</b><small>'+tx('paySub')+'</small></span></button><button type="button" class="hbtn" data-hact="his"><span class="ic his">\u2630</span><span class="tx"><b>'+tx('his')+'</b><small>'+tx('hisSub')+'</small></span></button></section><p class="sec-h">'+tx('partiesH')+'</p><div class="parties">'+PARTIES.map(party).join('')+'</div><section class="feature backup-feature"><h2>'+(TR.backupH||'Backup and export')+'</h2><p class="feature-note">'+(TR.backupNote1||'Encrypted backup uses the existing PIN. CSV export contains readable supplier and transaction details. Keep it private; anyone with the file can read it.')+'</p><div class="backup-actions"><button type="button" class="btn" data-export="backup">'+(TR.dlBackup||'Download encrypted backup')+'</button><button type="button" class="btn" data-export="csv">'+(TR.exportCsv||'Export CSV')+'</button></div><p class="next-help">'+(TR.backupNote2||'Backup is encrypted with the existing PIN and includes the salt needed for future recovery. Restore is not built yet; keep the encrypted copy and current app link safe. CSV is readable financial data, so store it privately.')+'</p></section></section><section id="reviewView" hidden><section class="feature"><h2>'+(TR.reviewH||'Monthly Review')+'</h2><p class="feature-note">'+(TR.reviewNote||'This month or last month: goods received, payments, adjustments and balances.')+'</p><div class="month-buttons"><button type="button" class="btn active" data-month="0">'+(TR.thisMonth||'This month')+'</button><button type="button" class="btn" data-month="-1">'+(TR.lastMonth||'Last month')+'</button></div><p id="monthLabel" class="month-heading"></p><label for="monthParty">'+(TR.supplierLbl||'Supplier')+'</label><select id="monthParty"><option value="all">'+(TR.allSuppliers||'All suppliers')+'</option>'+PARTIES.map(function(p){return '<option value="'+esc(p.name)+'">'+esc(dname(p.name))+'</option>'}).join('')+'</select><div id="monthRows" class="month-grid"></div><p class="next-help">'+(TR.reviewFoot||'Payments are shown as recorded; no cash or payment method is assumed.')+'</p></section><section class="feature"><h2>'+(TR.findH||'Find a ledger entry')+'</h2><p class="feature-note">'+(TR.findNote||'Search by amount, date, note or supplier; filter by purchase or payment. Search uses saved text only, no OCR.')+'</p><div class="filter-row"><input id="historySearch" type="search" placeholder="'+(TR.searchPh||'Amount, date, note or supplier')+'" autocomplete="off"><select id="historyKind" aria-label="'+(TR.filterAria||'Filter history type')+'"><option value="all">'+(TR.allEntries||'All entries')+'</option><option value="purchase">'+(TR.purchases||'Purchases')+'</option><option value="payment">'+(TR.paymentsF||'Payments')+'</option><option value="adjusted">'+(TR.adjustmentsF||'Adjustments')+'</option></select></div><p id="historyCount" class="history-count"></p><ol id="searchResults" class="search-results"></ol></section></section><p class="ver">v29 · <a href="#" id="lk">'+(TR.lock||'Lock')+'</a> · <a href="#" id="lg">'+(LANG==='hi'?'English':'हिंदी')+'</a></p>';refreshMonth();globalSearch();
 }
 function setTab(name){var home=document.getElementById('homeView'),review=document.getElementById('reviewView');if(!home||!review)return;home.hidden=name!=='home';review.hidden=name!=='review';document.querySelectorAll('[data-tab]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-tab')===name)});if(name==='review'){refreshMonth();globalSearch()}}
 function csvCell(v){var s=String(v==null?'':v);if(typeof v==='string'&&/^[\t\r\n ]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
@@ -157,7 +207,7 @@ function dec(raw){return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['dec
 function wireLang(){var lg=document.getElementById('lg');if(lg)lg.addEventListener('click',function(e){e.preventDefault();try{localStorage.setItem('rbh_lang',LANG==='hi'?'en':'hi')}catch(x){}location.reload()})}
 function open_(D){UPDATED=D.u;PARTIES=D.p;document.body.className=LANG==='hi'?'hi':'';render();wireLang();var lk=document.getElementById('lk');if(lk)lk.addEventListener('click',function(e){e.preventDefault();try{localStorage.removeItem('rbh_k')}catch(x){}location.reload()})}
 function lockScreen(){
- document.getElementById('app').innerHTML='<h1>'+(TR.appTitle||'RBH KHATA BOOK')+'</h1><form class="lock" id="lf"><p>'+(TR.enterPin||'Enter PIN to open')+'</p><input id="pin" type="password" autocomplete="off" aria-label="PIN"><p class="err" id="err"></p><button class="btn" type="submit">'+(TR.unlock||'Unlock')+'</button><p class="ver">v15 · <a href="#" id="lg">'+(LANG==='hi'?'English':'हिंदी')+'</a></p></form>';document.body.className=LANG==='hi'?'hi':'';wireLang();
+ document.getElementById('app').innerHTML='<h1>'+(TR.appTitle||'RBH KHATA BOOK')+'</h1><form class="lock" id="lf"><p>'+(TR.enterPin||'Enter PIN to open')+'</p><input id="pin" type="password" autocomplete="off" aria-label="PIN"><p class="err" id="err"></p><button class="btn" type="submit">'+(TR.unlock||'Unlock')+'</button><p class="ver">v29 · <a href="#" id="lg">'+(LANG==='hi'?'English':'हिंदी')+'</a></p></form>';document.body.className=LANG==='hi'?'hi':'';wireLang();
  var f=document.getElementById('lf'),pin=document.getElementById('pin'),err=document.getElementById('err');pin.focus();
  f.addEventListener('submit',function(e){e.preventDefault();var v=pin.value;if(!v)return;err.textContent=TR.unlocking||'Unlocking...';
   crypto.subtle.importKey('raw',new TextEncoder().encode(v),'PBKDF2',false,['deriveBits']).then(function(km){return crypto.subtle.deriveBits({name:'PBKDF2',salt:b2u(BLOB.s),iterations:IT,hash:'SHA-256'},km,256)}).then(function(bits){var raw=new Uint8Array(bits);return dec(raw).then(function(D){try{localStorage.setItem('rbh_k',u2b(raw))}catch(x){}open_(D)},function(){err.textContent=TR.wrongPin||'Wrong PIN';pin.value='';pin.focus()})}).catch(function(){err.textContent=TR.couldNot||'Could not unlock'})})}
@@ -211,7 +261,7 @@ var _render=window.render;
 window.render=function(){applyLocal();_render();fixFooter();injectUI()};
 function fixFooter(){
  var ver=document.querySelector('.ver');if(!ver)return;
- ver.innerHTML='v28 · <a href="#" id="lk">'+t('Lock','लॉक')+'</a> · <a href="#" id="lg">'+(HI?'English':'हिंदी')+'</a>';
+ ver.innerHTML='v29 · <a href="#" id="lk">'+t('Lock','लॉक')+'</a> · <a href="#" id="lg">'+(HI?'English':'हिंदी')+'</a>';
  var lk2=document.getElementById('lk');if(lk2)lk2.addEventListener('click',function(e){e.preventDefault();try{localStorage.removeItem('rbh_k')}catch(x){}location.reload()});
  var lg2=document.getElementById('lg');if(lg2)lg2.addEventListener('click',function(e){e.preventDefault();try{localStorage.setItem('rbh_lang',HI?'en':'hi')}catch(x){}location.reload()});
 }
@@ -624,6 +674,56 @@ setTimeout(function(){
   });
  });
 },2000);
+/* ===== v29: Payment diya screen (2-3 tap) ===== */
+var PAY={party:-1,amt:''};
+function payParty(){return PARTIES[PAY.party]||null}
+function payDisp(){var n=parseInt(PAY.amt,10);return isNaN(n)?'0':n.toLocaleString('en-IN')}
+function payHtml(){
+ var p=payParty(),b=p?bal(p.entries):0,n=parseInt(PAY.amt,10)||0;
+ var chips=PARTIES.map(function(x,i){var xb=bal(x.entries);return '<button type="button" class="pchip'+(i===PAY.party?' on':'')+'" data-pay-party="'+i+'"><b>'+esc(dname(x.name))+'</b><small>'+(xb<0?inr(-xb)+t(' lena',' लेना'):inr(xb)+t(' dena',' देना'))+'</small></button>'}).join('');
+ var prev;
+ if(!p)prev='<div class="pprev">'+t('Pehle vyapari chuno','पहले व्यापारी चुनो')+'</div>';
+ else if(n<1)prev='<div class="pprev">'+esc(dname(p.name))+t(': abhi ',' : अभी ')+inr(b)+t(' dena baaki',' देना बाकी')+'</div>';
+ else if(n>b)prev='<div class="pprev err">'+t('Balance ','बैलेंस ')+inr(b)+t(' se zyada nahi ho sakta',' से ज्यादा नहीं हो सकता')+'</div>';
+ else prev='<div class="pprev">'+esc(dname(p.name))+': '+inr(b)+' − '+inr(n)+' = <b>'+inr(b-n)+'</b>'+t(' dena baaki',' देना बाकी')+'</div>';
+ return '<div class="phead"><button type="button" class="pback" data-pay-close>‹</button><b>'+tx('pay')+'</b><button type="button" class="pclose" data-pay-close>✕</button></div>'+
+ '<div class="pstep">1 · '+t('Vyapari chuno','व्यापारी चुनो')+'</div><div class="pchips">'+chips+'</div>'+
+ '<div class="pstep">2 · '+t('Kitna diya','कितना दिया')+'</div>'+
+ '<div class="pamt"><span class="big">₹'+payDisp()+'</span><span class="pdate">'+isoToDisp(todayISO())+' · '+t('aaj','आज')+'</span></div>'+
+ '<div class="pquick"><button type="button" data-pay-amt="1000">₹1,000</button><button type="button" data-pay-amt="5000">₹5,000</button><button type="button" data-pay-amt="10000">₹10,000</button></div>'+
+ '<div class="pkey">'+['1','2','3','4','5','6','7','8','9','00','0','⌫'].map(function(k){return '<button type="button" data-pay-key="'+k+'">'+k+'</button>'}).join('')+'</div>'+
+ prev+'<button type="button" class="psave" data-pay-save>'+t('Save karo','सेव करो')+'</button><p class="pnote">3 tap: '+tx('pay')+' → '+t('vyapari','व्यापारी')+' → '+t('amount','रकम')+' → Save</p>';
+}
+function payRender(){var ov=document.getElementById('payOv');if(!ov){ov=document.createElement('div');ov.id='payOv';ov.className='payov';document.body.appendChild(ov)}ov.innerHTML=payHtml();document.body.style.overflow='hidden'}
+function openPay(i){PAY={party:(typeof i==='number'?i:-1),amt:''};payRender()}
+function closePay(){var ov=document.getElementById('payOv');if(ov)ov.remove();document.body.style.overflow=''}
+function paySave(){
+ var p=payParty();if(!p)return;
+ var n=parseInt(PAY.amt,10)||0,b=bal(p.entries);
+ if(n<1||n>b)return;
+ var le={id:'L'+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36),party:p.name,type:'payment',amount:n,date:isoToDisp(todayISO()),addedOn:isoToDisp(todayISO()),note:''};
+ var a=locals();a.push(le);saveLocals(a);gbMarkPending();closePay();
+ gbUpload(function(){location.reload()});setTimeout(function(){location.reload()},12000);
+}
+document.addEventListener('click',function(ev){
+ var q=ev.target.closest&&ev.target.closest('[data-hact],[data-pay-close],[data-pay-party],[data-pay-amt],[data-pay-key],[data-pay-save]');
+ if(!q)return;
+ if(q.hasAttribute('data-hact')){
+  var k=q.getAttribute('data-hact');
+  if(k==='pay'){openPay(-1);return}
+  if(k==='maal'){FS.kind='maal';FS.step='edit';render();var c=document.getElementById('seCard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});return}
+  var ps=document.querySelector('.parties');if(ps)ps.scrollIntoView({behavior:'smooth',block:'start'});return;
+ }
+ if(q.hasAttribute('data-pay-close')){closePay();return}
+ if(q.hasAttribute('data-pay-party')){PAY.party=+q.getAttribute('data-pay-party');payRender();return}
+ if(q.hasAttribute('data-pay-amt')){PAY.amt=q.getAttribute('data-pay-amt');payRender();return}
+ if(q.hasAttribute('data-pay-key')){var d=q.getAttribute('data-pay-key');
+  if(d==='⌫')PAY.amt=PAY.amt.slice(0,-1);
+  else if(d==='00')PAY.amt=(PAY.amt||'0')+'00';
+  else PAY.amt=(PAY.amt+d).replace(/^0+(?=\d)/,'').slice(0,9);
+  payRender();return}
+ if(q.hasAttribute('data-pay-save')){paySave();return}
+});
 window.__sePdf={party:buildPartyPdf,all:buildAllPdf,backup:buildFullBackup};
 })();
 </script>
