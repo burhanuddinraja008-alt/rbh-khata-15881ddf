@@ -428,10 +428,10 @@ function supplierOps(p,ops){
  var fd=p.entries.length?p.entries.slice().sort(function(a,b){var da=dateISO(a.date),db=dateISO(b.date);return (da?da.getTime():0)-(db?db.getTime():0)})[0].date:'';
  ops.push({x:50,y:780,z:16,b:1,s:'RBH KHATA BOOK'});
  ops.push({x:50,y:762,z:11,s:'Statement: '+pdfClean(dname(p.name))+'    Printed: '+pdfClean(isoToDisp(todayISO()))});
- ops.push({x:50,y:746,z:10,b:1,s:'Goods: '+pdfRs(s.m)+'   Opening: '+pdfRs(s.o)+'   Payments: '+pdfRs(s.p)+'   Adjustment: '+pdfRs(s.a)+'   Received: '+pdfRs(s.r||0)+'   Balance: '+pdfRs(s.b)});
- ops.push({x:50,y:734,z:8.5,s:'Balance = Goods + Opening - Payments - Adjustment + Received   |   App record '+pdfClean(fd)+' se aaj tak'});
+ ops.push({x:50,y:746,z:10,b:1,s:'Goods: '+pdfRs(s.m)+'   Opening: '+pdfRs(s.o)+'   Payments: '+pdfRs(s.p)+'   Adjustment: '+pdfRs(s.a)+'   Received: '+pdfRs(s.r||0)+'   Balance: '+pdfRs(Math.abs(s.b))+(s.b<0?' receivable':' to pay')});
+ ops.push({x:50,y:734,z:8.5,s:'Balance = Goods + Opening - Payments - Adjustment + Received   |   App records '+pdfClean(fd)+' to '+pdfClean(isoToDisp(todayISO()))});
  ops.push({line:true,x1:50,y1:726,x2:545,y2:726});
- ops.push({x:50,y:712,z:10,b:1,s:'Date'});ops.push({x:130,y:712,z:10,b:1,s:'Entry'});ops.push({x:375,y:712,z:10,b:1,s:'Rakam'});ops.push({x:460,y:712,z:10,b:1,s:'Balance'});
+ ops.push({x:50,y:712,z:10,b:1,s:'Date'});ops.push({x:130,y:712,z:10,b:1,s:'Entry'});ops.push({x:375,y:712,z:10,b:1,s:'Amount'});ops.push({x:460,y:712,z:10,b:1,s:'Balance'});
  ops.push({line:true,x1:50,y1:704,x2:545,y2:704});
  return 690;
 }
