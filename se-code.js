@@ -1,5 +1,5 @@
 
-/* ===== RBH self-entry v24: local entries, undo, restore, two-way Drive sync ===== */
+/* ===== RBH self-entry v25: local entries, undo, restore, two-way Drive sync ===== */
 (function(){
 if(typeof open_!=='function'||typeof render!=='function')return;
 var LKEY='rbh_local_v1';
@@ -35,7 +35,7 @@ var _render=window.render;
 window.render=function(){applyLocal();_render();fixFooter();injectUI()};
 function fixFooter(){
  var ver=document.querySelector('.ver');if(!ver)return;
- ver.innerHTML='v28 · <a href="#" id="lk">'+t('Lock','लॉक')+'</a> · <a href="#" id="lg">'+(HI?'English':'हिंदी')+'</a>';
+ ver.innerHTML='v29 · <a href="#" id="lk">'+t('Lock','लॉक')+'</a> · <a href="#" id="lg">'+(HI?'English':'हिंदी')+'</a>';
  var lk2=document.getElementById('lk');if(lk2)lk2.addEventListener('click',function(e){e.preventDefault();try{localStorage.removeItem('rbh_k')}catch(x){}location.reload()});
  var lg2=document.getElementById('lg');if(lg2)lg2.addEventListener('click',function(e){e.preventDefault();try{localStorage.setItem('rbh_lang',HI?'en':'hi')}catch(x){}location.reload()});
 }
@@ -302,11 +302,12 @@ function gbSet(s){try{localStorage.setItem(GBKEY,JSON.stringify(s))}catch(x){}}
 function gbMarkPending(){var s=gbState();s.pending=true;gbSet(s);gbStatusRender()}
 function gisLoad(cb){if(window.google&&google.accounts&&google.accounts.oauth2)return cb(true);var sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.onload=function(){cb(true)};sc.onerror=function(){cb(false)};document.head.appendChild(sc)}
 function gbToken(withPrompt,cb){
+ if(!withPrompt&&!gTok){var gsb=gbState();if(!(gsb.at||gsb.checked))return cb(null)}
  if(gTok&&Date.now()<gTokExp)return cb(gTok);
  gisLoad(function(ok){if(!ok)return cb(null);
   try{
    var tc=google.accounts.oauth2.initTokenClient({client_id:GCLIENT_ID,scope:GSCOPE,callback:function(r){if(r&&r.access_token){gTok=r.access_token;gTokExp=Date.now()+45*60*1000;cb(gTok)}else cb(null)},error_callback:function(){cb(null)}});
-   tc.requestAccessToken({prompt:withPrompt?'consent':''});
+   tc.requestAccessToken({prompt:withPrompt?'consent':'none'});
   }catch(x){cb(null)}
  });
 }
