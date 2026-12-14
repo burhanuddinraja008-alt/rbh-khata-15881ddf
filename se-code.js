@@ -1,5 +1,5 @@
 
-/* ===== RBH self-entry v26: local entries, undo, restore, two-way Drive sync ===== */
+/* ===== RBH self-entry v27: local entries, undo, restore, two-way Drive sync ===== */
 (function(){
 if(typeof open_!=='function'||typeof render!=='function')return;
 var LKEY='rbh_local_v1';
@@ -35,7 +35,7 @@ var _render=window.render;
 window.render=function(){applyLocal();_render();fixFooter();injectUI()};
 function fixFooter(){
  var ver=document.querySelector('.ver');if(!ver)return;
- ver.innerHTML='v30 · <a href="#" id="lk">'+t('Lock','लॉक')+'</a> · <a href="#" id="lg">'+(HI?'English':'हिंदी')+'</a>';
+ ver.innerHTML='v31 · <a href="#" id="lk">'+t('Lock','लॉक')+'</a> · <a href="#" id="lg">'+(HI?'English':'हिंदी')+'</a>';
  var lk2=document.getElementById('lk');if(lk2)lk2.addEventListener('click',function(e){e.preventDefault();try{localStorage.removeItem('rbh_k')}catch(x){}location.reload()});
  var lg2=document.getElementById('lg');if(lg2)lg2.addEventListener('click',function(e){e.preventDefault();try{localStorage.setItem('rbh_lang',HI?'en':'hi')}catch(x){}location.reload()});
 }
@@ -70,8 +70,7 @@ function injectUI(){
   var fi=document.createElement('input');fi.type='file';fi.id='seRestoreFile';fi.accept='.json,application/json';fi.hidden=true;ba.appendChild(fi);
   var fb=document.createElement('button');fb.type='button';fb.className='btn';fb.id='seFullBackup';fb.textContent=t('Full backup (incl. phone entries)','फुल बैकअप (फोन एंट्री सहित)');ba.appendChild(fb);
   var gl=document.createElement('p');gl.className='feature-note';gl.id='seGBStatus';ba.appendChild(gl);
-  var gb=document.createElement('button');gb.type='button';gb.className='btn';gb.id='seGBBtn';gb.textContent=t('Back up to Google now','Google बैकअप अभी करें');ba.appendChild(gb);
-  var gr=document.createElement('button');gr.type='button';gr.className='btn';gr.id='seGBRestore';gr.textContent=t('Restore from Google Drive','Google ड्राइव से रिस्टोर');ba.appendChild(gr);
+  /* Drive backup/restore buttons removed in v27 - auto sync replaces them */
   var gn=document.createElement('p');gn.className='feature-note';gn.textContent=t('The encrypted backup is saved in the hidden app folder of your Google Drive - only the backup file, Google cannot see the hisaab. Tap "Back up to Google now" after new entries; until it shows saved, they are on this phone only.','एन्क्रिप्टेड बैकअप आपके Google Drive के हिडन ऐप फोल्डर में सेव होता है। नई एंट्री के बाद "अभी Google बैकअप करें" दबाएं; जब तक सेव न दिखे, एंट्री सिर्फ इस फोन पर है।');ba.appendChild(gn);
   setTimeout(gbStatusRender,0);
  }
@@ -299,7 +298,7 @@ function gbSideName(){return GBTEST?('rbh-khata-device-test-'+gbDevId()+'.json')
 var gTok=null,gTokExp=0,gBusy=false;
 function gbState(){try{return JSON.parse(localStorage.getItem(GBKEY)||'{}')}catch(x){return {}}}
 function gbSet(s){try{localStorage.setItem(GBKEY,JSON.stringify(s))}catch(x){}}
-function gbMarkPending(){var s=gbState();s.pending=true;gbSet(s);gbStatusRender()}
+function gbMarkPending(){/* removed v27 - auto sync handles it */}
 function gisLoad(cb){if(window.google&&google.accounts&&google.accounts.oauth2)return cb(true);var sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.onload=function(){cb(true)};sc.onerror=function(){cb(false)};document.head.appendChild(sc)}
 function gbToken(withPrompt,cb){
  if(gTok&&Date.now()<gTokExp)return cb(gTok);
@@ -373,7 +372,7 @@ function gbWrite(tok,id,name,payload,cb){
  var mp='--'+bd+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(meta)+'\r\n--'+bd+'\r\nContent-Type: application/json\r\n\r\n'+body+'\r\n--'+bd+'--';
  fetch(id?('https://www.googleapis.com/upload/drive/v3/files/'+id+'?uploadType=multipart'):'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',{method:id?'PATCH':'POST',headers:{Authorization:'Bearer '+tok,'Content-Type':'multipart/related; boundary='+bd},body:mp}).then(function(r){cb(!!(r&&r.ok),r&&r.ok?null:('http'+(r?r.status:'')))}).catch(function(){cb(false,'net')});
 }
-function gbUpload(cb){
+function gbUpload(cb){if(cb)return cb(false,'off');/* removed v27 */
  gbToken(false,function(tok){
   if(!tok)return cb(false,'token');
   buildFullBackup(function(payload){
@@ -401,7 +400,7 @@ function gbUpload(cb){
   });
  });
 }
-function gbRestoreDrive(){
+function gbRestoreDrive(){return;/* removed v27 */
  rMsg(t('Getting the backup from Google Drive...','Google Drive से बैकअप ला रहे हैं...'));
  gbToken(true,function(tok){
   if(!tok)return rMsg(t('Google sign-in failed - try again.','Google साइन-इन नहीं हुआ - दोबारा कोशिश करें।'));
