@@ -1007,7 +1007,7 @@ document.addEventListener('click',function(ev){
  try{localStorage.setItem('rbh_lang',b.getAttribute('data-setlang'))}catch(x){}
  location.reload();
 });
-setTimeout(function(){mountLangSwitch();mountDevLink();hiWalk(document.body);hiWatch()},0);
+setTimeout(function(){mountLangSwitch();try{window.__dev&&window.__dev.mount()}catch(e){}hiWalk(document.body);hiWatch()},0);
 
 window.__sePdf={party:buildPartyPdf,all:buildAllPdf,backup:buildFullBackup};
 })();
@@ -1091,6 +1091,7 @@ function devLinkHtml(){var d=devGet();return '<p class="feature-note" style="mar
 function mountDevLink(){var sv=document.getElementById('settingsView');if(!sv||document.getElementById('devBox'))return;var d=document.createElement('div');d.id='devBox';d.style.cssText='padding:14px 16px 0';d.innerHTML=devLinkHtml();sv.insertBefore(d,sv.firstChild);}
 function enrollNow(code){code=String(code||'').toUpperCase();if(code.length!==8){st('Code 8 character ka hona chahiye','#b3261e');return}st('Link kar rahe hain...','#666');var raw=new Uint8Array(32);crypto.getRandomValues(raw);var tok=devHex(raw);crypto.subtle.digest('SHA-256',new TextEncoder().encode(tok)).then(function(h){return fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({op:'enroll',code:code,hash:devHex(h),label:'test page'})})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){devSet({id:j.device,tok:tok});st('Ye phone link ho gaya','#1a7f37');var bx=document.getElementById('devBox');if(bx)bx.innerHTML=devLinkHtml();if(lastUnpushed())push(null);}else{st('Link nahi hua: '+((j&&j.err)||'?'),'#b3261e')}}).catch(function(){st('Link nahi hua (net)','#b3261e')});}
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#devLinkBtn');if(!b)return;var el=document.getElementById('devCode');enrollNow(el?el.value:'');});
+window.__dev={mount:mountDevLink,enroll:enrollNow,get:devGet};
 try{var _m=(location.hash||'').match(/enroll=([A-Za-z0-9]{8})/);if(_m){setTimeout(function(){setTab('settings');mountDevLink();var e=document.getElementById('devCode');if(e)e.value=_m[1].toUpperCase();},300);}}catch(e){}
 var PUSHED='rbh_pushed_v1';
 function pushedIds(){try{return JSON.parse(localStorage.getItem(PUSHED)||'[]')}catch(e){return[]}}
