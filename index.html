@@ -1076,7 +1076,7 @@ if(typeof _mp==='function'){
       var ls=JSON.parse(localStorage.getItem('rbh_local_v1')||'[]');
       var last=ls[ls.length-1];
       if(last){var p=PARTIES.filter(function(x){return x.name===last.party})[0];
-        if(p)ent={date:last.date,party:p.name,type:last.type,typeLabel:LBL[last.type]||last.type,amount:last.amount,note:last.note||'',running:pbal(p)}}
+        if(p)ent={id:last.id,date:last.date,party:p.name,type:last.type,typeLabel:LBL[last.type]||last.type,amount:last.amount,note:last.note||'',running:pbal(p)}}
     }catch(e){}
     setTimeout(function(){push(ent)},150);
     return r;
