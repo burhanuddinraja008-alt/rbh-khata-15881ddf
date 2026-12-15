@@ -268,7 +268,7 @@ var _render=window.render;
 window.render=function(){applyLocal();_render();fixFooter();injectUI()};
 function fixFooter(){
  var ver=document.querySelector('.ver');if(!ver)return;
- ver.innerHTML='v62 · <a href="#" id="lk">Lock</a>';
+ ver.innerHTML='v63 · <a href="#" id="lk">Lock</a>';
  var lk2=document.getElementById('lk');if(lk2)lk2.addEventListener('click',function(e){e.preventDefault();try{localStorage.removeItem('rbh_k')}catch(x){}location.reload()});
  var lg2=document.getElementById('lg');if(lg2)lg2.addEventListener('click',function(e){e.preventDefault();try{localStorage.setItem('rbh_lang',HI?'en':'hi')}catch(x){}location.reload()});
 }
@@ -1063,7 +1063,7 @@ function push(entry,eid){
     if(entry)body.entry=entry;
     return fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
   }).then(function(r2){return r2.json()}).then(function(j){
-    if(j&&j.ok){markPushed(eid);st('Sync: Sheet + master me save ho gaya','#1a7f37')}
+    if(j&&j.ok){markPushed(eid);try{setMode(j.mode)}catch(e){}st('Sync: Sheet + master me save ho gaya','#1a7f37')}
     else if(j&&/device|revoked|forbidden|throttled|bad token|ratelimit/i.test(String(j.err||''))){st('Device link nahi hai - Settings me code daalo','#b3261e')}
     else{st('Sync pending - agle kholne par khud jayega','#b3261e')}
   }).catch(function(){st('Sync pending - net aane par khud jayega','#b3261e')});
@@ -1087,11 +1087,16 @@ if(typeof _mp==='function'){
 function devGet(){try{return JSON.parse(localStorage.getItem('rbh_dev')||'null')}catch(e){return null}}
 function devSet(o){try{if(o)localStorage.setItem('rbh_dev',JSON.stringify(o));else localStorage.removeItem('rbh_dev')}catch(e){}}
 function devHex(buf){var a=new Uint8Array(buf),h='';for(var i=0;i<a.length;i++){var v=a[i].toString(16);h+=(v.length<2?'0'+v:v)}return h}
-function devLinkHtml(){var d=devGet();return '<p class="feature-note" style="margin:0 0 6px"><b>Device link</b></p>'+(d?'<p class="feature-note" style="margin:0 0 8px;color:#1a7f37">Ye phone linked hai ('+d.id+')</p>':'<p class="feature-note" style="margin:0 0 8px;color:#b3261e">Ye phone linked nahi hai - naya entry Sheet par nahi jayega</p>')+'<div style="display:flex;gap:8px;margin-bottom:14px"><input id="devCode" autocapitalize="characters" placeholder="8-char code" style="flex:1;padding:10px;border:1px solid #ccc;border-radius:10px"><button type="button" id="devLinkBtn">Link</button></div>';}
+var MODE=null;
+function setMode(m){if(!m)return;MODE=m;try{localStorage.setItem('rbh_mode',m)}catch(e){}var bx=document.getElementById('devBox');if(bx){try{bx.innerHTML=devLinkHtml()}catch(x){}}}
+function loadMode(){fetch(SYNC_URL+'?k='+encodeURIComponent(SYNC_KEY)+'&op=status',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok)setMode(j.mode)}).catch(function(){})}
+function devLinkHtml(){var d=devGet();return '<p class="feature-note" style="margin:0 0 6px"><b>Device link</b></p>'+(d?'<p class="feature-note" style="margin:0 0 8px;color:#1a7f37">Ye phone linked hai ('+d.id+')</p>':(MODE==='token'?'<p class="feature-note" style="margin:0 0 8px;color:#b3261e">Ye phone linked nahi hai - naya entry Sheet par nahi jayega</p>':'<p class="feature-note" style="margin:0 0 8px;color:#b26a00">Ye phone linked nahi hai. Entry abhi bhi save hoti hai, par link karna behtar hai.</p>'))+'<div style="display:flex;gap:8px;margin-bottom:14px"><input id="devCode" autocapitalize="characters" placeholder="8-char code" style="flex:1;padding:10px;border:1px solid #ccc;border-radius:10px"><button type="button" id="devLinkBtn">Link</button></div>';}
 function mountDevLink(){var sv=document.getElementById('settingsView');if(!sv||document.getElementById('devBox'))return;var d=document.createElement('div');d.id='devBox';d.style.cssText='padding:14px 16px 0';d.innerHTML=devLinkHtml();sv.insertBefore(d,sv.firstChild);}
 function enrollNow(code){code=String(code||'').toUpperCase();if(code.length!==8){st('Code 8 character ka hona chahiye','#b3261e');return}st('Link kar rahe hain...','#666');var raw=new Uint8Array(32);crypto.getRandomValues(raw);var tok=devHex(raw);crypto.subtle.digest('SHA-256',new TextEncoder().encode(tok)).then(function(h){return fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({op:'enroll',code:code,hash:devHex(h),label:'Raja bhai ka phone'})})}).then(function(r2){return r2.json()}).then(function(j){if(j&&j.ok){devSet({id:j.device,tok:tok});st('Ye phone link ho gaya','#1a7f37');var bx=document.getElementById('devBox');if(bx)bx.innerHTML=devLinkHtml();if(lastUnpushed())push(null);}else{st('Link nahi hua: '+((j&&j.err)||'?'),'#b3261e')}}).catch(function(){st('Link nahi hua (net)','#b3261e')});}
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#devLinkBtn');if(!b)return;var el=document.getElementById('devCode');enrollNow(el?el.value:'');});
 window.__dev={mount:mountDevLink,enroll:enrollNow,get:devGet};
+try{MODE=localStorage.getItem('rbh_mode')}catch(e){}
+setTimeout(loadMode,800);
 try{var _m=(location.hash||'').match(/enroll=([A-Za-z0-9]{8})/);if(_m){var _try=function(){try{setTab('settings');mountDevLink();var e=document.getElementById('devCode');if(e&&!e.value)e.value=_m[1].toUpperCase();}catch(x){}};[600,1600,3000,5000].forEach(function(d){setTimeout(_try,d)});}}catch(e){}
 var PUSHED='rbh_pushed_v1';
 function pushedIds(){try{return JSON.parse(localStorage.getItem(PUSHED)||'[]')}catch(e){return[]}}
