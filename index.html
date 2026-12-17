@@ -268,7 +268,7 @@ var _render=window.render;
 window.render=function(){applyLocal();_render();fixFooter();injectUI()};
 function fixFooter(){
  var ver=document.querySelector('.ver');if(!ver)return;
- ver.innerHTML='v63 · <a href="#" id="lk">Lock</a>';
+ ver.innerHTML='v64 · <a href="#" id="lk">Lock</a>';
  var lk2=document.getElementById('lk');if(lk2)lk2.addEventListener('click',function(e){e.preventDefault();try{localStorage.removeItem('rbh_k')}catch(x){}location.reload()});
  var lg2=document.getElementById('lg');if(lg2)lg2.addEventListener('click',function(e){e.preventDefault();try{localStorage.setItem('rbh_lang',HI?'en':'hi')}catch(x){}location.reload()});
 }
@@ -1045,7 +1045,7 @@ function pull(){
     if(b.c===BLOB.c){st('Sync: master up to date','#1a7f37');return}
     dec(b).then(function(D){
       if(!D||!D.p)return;
-      PARTIES=D.p; if(D.u)UPDATED=D.u;
+      PARTIES=D.p; if(D.u)UPDATED=D.u; try{syncUpdated()}catch(e){}
       try{render()}catch(e){}
       st('Sync: Sheet se taaza master aa gaya','#1a7f37');
     }).catch(function(){st('Sync: master khol nahi paya','#b3261e')});
@@ -1080,6 +1080,7 @@ if(typeof _mp==='function'){
       if(last){var p=PARTIES.filter(function(x){return x.name===last.party})[0];
         if(p)ent={id:last.id,date:last.date,party:p.name,type:last.type,typeLabel:LBL[last.type]||last.type,amount:last.amount,note:last.note||'',running:pbal(p)}}
     }catch(e){}
+    try{syncUpdated()}catch(e){}
     setTimeout(function(){push(ent)},150);
     return r;
   };
@@ -1095,6 +1096,9 @@ function mountDevLink(){var sv=document.getElementById('settingsView');if(!sv||d
 function enrollNow(code){code=String(code||'').toUpperCase();if(code.length!==8){st('Code 8 character ka hona chahiye','#b3261e');return}st('Link kar rahe hain...','#666');var raw=new Uint8Array(32);crypto.getRandomValues(raw);var tok=devHex(raw);crypto.subtle.digest('SHA-256',new TextEncoder().encode(tok)).then(function(h){return fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({op:'enroll',code:code,hash:devHex(h),label:'Raja bhai ka phone'})})}).then(function(r2){return r2.json()}).then(function(j){if(j&&j.ok){devSet({id:j.device,tok:tok});st('Ye phone link ho gaya','#1a7f37');var bx=document.getElementById('devBox');if(bx)bx.innerHTML=devLinkHtml();if(lastUnpushed())push(null);}else{st('Link nahi hua: '+((j&&j.err)||'?'),'#b3261e')}}).catch(function(){st('Link nahi hua (net)','#b3261e')});}
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#devLinkBtn');if(!b)return;var el=document.getElementById('devCode');enrollNow(el?el.value:'');});
 window.__dev={mount:mountDevLink,enroll:enrollNow,get:devGet};
+function maxEntryDate(){var bt=0,bd='';try{PARTIES.forEach(function(p){(p.entries||[]).forEach(function(e){var t=Date.parse(e.date);if(isFinite(t)&&t>bt){bt=t;bd=e.date}})});}catch(e){}return bd}
+function syncUpdated(){try{var d=maxEntryDate();if(d&&d!==UPDATED){UPDATED=d;var u=document.querySelector('.upd');if(u)u.textContent=((window.TR&&TR.updated)||'Updated: ')+UPDATED;}}catch(e){}}
+setTimeout(function(){syncUpdated()},1500);
 try{MODE=localStorage.getItem('rbh_mode')}catch(e){}
 setTimeout(loadMode,800);
 try{var _m=(location.hash||'').match(/enroll=([A-Za-z0-9]{8})/);if(_m){var _try=function(){try{setTab('settings');mountDevLink();var e=document.getElementById('devCode');if(e&&!e.value)e.value=_m[1].toUpperCase();}catch(x){}};[600,1600,3000,5000].forEach(function(d){setTimeout(_try,d)});}}catch(e){}
