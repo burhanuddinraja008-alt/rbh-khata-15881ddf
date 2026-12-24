@@ -1,6 +1,6 @@
-var V='v136';
+var V='v137';
 var C='rbh-khata-'+V;
-var FILES=['./','index.html','manifest.json','icon-192.png','icon-512.png','maskable-512.png','apple-touch-icon-180.png'];
+var FILES=['./','index.html','manifest.json','icon-192.png','icon-512.png','maskable-512.png','apple-touch-icon-180.png','receipt-base.jpg'];
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(FILES.map(function(f){return new Request(f,{cache:'reload'})}))}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){
