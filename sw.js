@@ -1,4 +1,4 @@
-var V='v137';
+var V='v138';
 var C='rbh-khata-'+V;
 var FILES=['./','index.html','manifest.json','icon-192.png','icon-512.png','maskable-512.png','apple-touch-icon-180.png','receipt-base.jpg'];
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(FILES.map(function(f){return new Request(f,{cache:'reload'})}))}))});
