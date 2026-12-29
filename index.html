@@ -409,7 +409,7 @@ var TRX={gross:'Supplier dues',recv:'Amin credit',net:'Total Payable',partiesH:'
 function tx(k){return TRX[k]||k}
 function render(){
  var T=0,gross=0,recv=0;PARTIES.forEach(function(p){var pb=bal(p.entries);T+=pb;if(pb>0)gross+=pb;else recv-=pb});var net=T;
- document.getElementById('app').innerHTML=BANNER+'<h1>'+(TR.appTitle||'RBH LEDGER')+'</h1><p class="upd">'+(TR.updated||'Updated: ')+UPDATED+'</p><button type="button" class="gear" data-tab="settings" aria-label="Settings">⚙</button><nav class="main-tabs" aria-label="Main sections"><button type="button" class="btn active" data-tab="home">'+(TR.tabHome||'Home')+'</button><button type="button" class="btn" data-tab="review">'+(TR.tabReview||'Monthly Review')+'</button></nav><section id="homeView"><section class="hstat"><div class="hrow net"><span>'+tx('net')+'</span><b class="cu" data-cu="'+net+'">'+inr(net)+'</b></div><p class="hsub">'+PARTIES.length+' suppliers · '+tx('gross')+' <b>'+inr(gross)+'</b> \u00B7 '+tx('recv')+' <b>'+inr(recv)+'</b></p></section><section class="hact"><button type="button" class="hbtn" data-hact="maal"><span class="ic">+</span><span class="tx"><b>'+tx('maal')+'</b><small>'+tx('maalSub')+'</small></span></button><button type="button" class="hbtn" data-hact="pay"><span class="ic pay">\u20B9</span><span class="tx"><b>'+tx('pay')+'</b><small>'+tx('paySub')+'</small></span></button><button type="button" class="hbtn" data-hact="his"><span class="ic his">\u2630</span><span class="tx"><b>'+tx('his')+'</b><small>'+tx('hisSub')+'</small></span></button><button type="button" class="hbtn" data-hact="recv"><span class="ic recv">↓</span><span class="tx"><b>Payment Received</b><small>Money received from supplier</small></span></button><button type="button" class="hbtn" data-hact="adj"><span class="ic">−</span><span class="tx"><b>'+tx('adj')+'</b><small>'+tx('adjSub')+'</small></span></button></section><p class="sec-h">'+tx('partiesH')+'</p><div class="parties">'+PARTIES.map(party).join('')+'</div></section><section id="settingsView" hidden><div class="sethead"><button type="button" class="btn" data-tab="home">Back</button><h2 class="seth">Settings</h2></div><section class="feature backup-feature"><h2>'+(TR.backupH||'Backup and export')+'</h2><p class="feature-note">'+(TR.backupNote1||'Encrypted backup uses the existing PIN. CSV export contains readable supplier and transaction details. Keep it private; anyone with the file can read it.')+'</p><div class="backup-actions"><button type="button" class="btn" data-export="backup">'+(TR.dlBackup||'Download encrypted backup')+'</button><button type="button" class="btn" data-export="csv">'+(TR.exportCsv||'Export CSV')+'</button></div><p class="next-help">'+(TR.backupNote2||'Backup is encrypted with the existing PIN and includes the salt needed for future recovery. Restore is not built yet; keep the encrypted copy and current app link safe. CSV is readable financial data, so store it privately.')+'</p></section></section><section id="reviewView" hidden><section class="feature"><h2>'+(TR.reviewH||'Monthly Review')+'</h2><p class="feature-note">'+(TR.reviewNote||'This month or last month: goods received, payments, adjustments and balances.')+'</p><div class="month-buttons"><button type="button" class="btn active" data-month="0">'+(TR.thisMonth||'This month')+'</button><button type="button" class="btn" data-month="-1">'+(TR.lastMonth||'Last month')+'</button></div><p id="monthLabel" class="month-heading"></p><label for="monthParty">'+(TR.supplierLbl||'Supplier')+'</label><select id="monthParty"><option value="all">'+(TR.allSuppliers||'All suppliers')+'</option>'+PARTIES.map(function(p){return '<option value="'+esc(p.name)+'">'+esc(dname(p.name))+'</option>'}).join('')+'</select><div id="monthRows" class="month-grid"></div><p class="next-help">'+(TR.reviewFoot||'Payments are shown as recorded; no cash or payment method is assumed.')+'</p></section><section class="feature"><h2>'+(TR.findH||'Find a ledger entry')+'</h2><p class="feature-note">'+(TR.findNote||'Search by amount, date, note or supplier; filter by purchase or payment. Search uses saved text only, no OCR.')+'</p><div class="filter-row"><input id="historySearch" type="search" placeholder="'+(TR.searchPh||'Amount, date, note or supplier')+'" autocomplete="off"><select id="historyKind" aria-label="'+(TR.filterAria||'Filter history type')+'"><option value="all">'+(TR.allEntries||'All entries')+'</option><option value="purchase">'+(TR.purchases||'Purchases')+'</option><option value="payment">'+(TR.paymentsF||'Payments')+'</option><option value="adjusted">'+(TR.adjustmentsF||'Adjustments')+'</option><option value="received">Payment received</option></select></div><p id="historyCount" class="history-count"></p><ol id="searchResults" class="search-results"></ol></section></section><p class="ver">v99</p>';refreshMonth();globalSearch();
+ document.getElementById('app').innerHTML=BANNER+'<h1>'+(TR.appTitle||'RBH LEDGER')+'</h1><p class="upd">'+(TR.updated||'Updated: ')+UPDATED+'</p><button type="button" class="gear" data-tab="settings" aria-label="Settings">⚙</button><nav class="main-tabs" aria-label="Main sections"><button type="button" class="btn active" data-tab="home">'+(TR.tabHome||'Home')+'</button><button type="button" class="btn" data-tab="review">'+(TR.tabReview||'Monthly Review')+'</button></nav><section id="homeView"><section class="hstat"><div class="hrow net"><span>'+tx('net')+'</span><b class="cu" data-cu="'+net+'">'+inr(net)+'</b></div><p class="hsub">'+PARTIES.length+' suppliers · '+tx('gross')+' <b>'+inr(gross)+'</b> \u00B7 '+tx('recv')+' <b>'+inr(recv)+'</b></p></section><section class="hact"><button type="button" class="hbtn" data-hact="maal"><span class="ic">+</span><span class="tx"><b>'+tx('maal')+'</b><small>'+tx('maalSub')+'</small></span></button><button type="button" class="hbtn" data-hact="pay"><span class="ic pay">\u20B9</span><span class="tx"><b>'+tx('pay')+'</b><small>'+tx('paySub')+'</small></span></button><button type="button" class="hbtn" data-hact="his"><span class="ic his">\u2630</span><span class="tx"><b>'+tx('his')+'</b><small>'+tx('hisSub')+'</small></span></button><button type="button" class="hbtn" data-hact="recv"><span class="ic recv">↓</span><span class="tx"><b>Payment Received</b><small>Money received from supplier</small></span></button><button type="button" class="hbtn" data-hact="adj"><span class="ic">−</span><span class="tx"><b>'+tx('adj')+'</b><small>'+tx('adjSub')+'</small></span></button></section><p class="sec-h">'+tx('partiesH')+'</p><div class="parties">'+PARTIES.map(party).join('')+'</div></section><section id="settingsView" hidden><div class="sethead"><button type="button" class="btn" data-tab="home">Back</button><h2 class="seth">Settings</h2></div><section class="feature backup-feature"><h2>'+(TR.backupH||'Backup and export')+'</h2><p class="feature-note">'+(TR.backupNote1||'Encrypted backup uses the existing PIN. CSV export contains readable supplier and transaction details. Keep it private; anyone with the file can read it.')+'</p><div class="backup-actions"><button type="button" class="btn" data-export="backup">'+(TR.dlBackup||'Download encrypted backup')+'</button><button type="button" class="btn" data-export="csv">'+(TR.exportCsv||'Export CSV')+'</button></div><p class="next-help">'+(TR.backupNote2||'Backup is encrypted with the existing PIN and includes the salt needed for future recovery. Restore is not built yet; keep the encrypted copy and current app link safe. CSV is readable financial data, so store it privately.')+'</p></section></section><section id="reviewView" hidden><section class="feature"><h2>'+(TR.reviewH||'Monthly Review')+'</h2><p class="feature-note">'+(TR.reviewNote||'This month or last month: goods received, payments, adjustments and balances.')+'</p><div class="month-buttons"><button type="button" class="btn active" data-month="0">'+(TR.thisMonth||'This month')+'</button><button type="button" class="btn" data-month="-1">'+(TR.lastMonth||'Last month')+'</button></div><p id="monthLabel" class="month-heading"></p><label for="monthParty">'+(TR.supplierLbl||'Supplier')+'</label><select id="monthParty"><option value="all">'+(TR.allSuppliers||'All suppliers')+'</option>'+PARTIES.map(function(p){return '<option value="'+esc(p.name)+'">'+esc(dname(p.name))+'</option>'}).join('')+'</select><div id="monthRows" class="month-grid"></div><p class="next-help">'+(TR.reviewFoot||'Payments are shown as recorded; no cash or payment method is assumed.')+'</p></section><section class="feature"><h2>'+(TR.findH||'Find a ledger entry')+'</h2><p class="feature-note">'+(TR.findNote||'Search by amount, date, note or supplier; filter by purchase or payment. Search uses saved text only, no OCR.')+'</p><div class="filter-row"><input id="historySearch" type="search" placeholder="'+(TR.searchPh||'Amount, date, note or supplier')+'" autocomplete="off"><select id="historyKind" aria-label="'+(TR.filterAria||'Filter history type')+'"><option value="all">'+(TR.allEntries||'All entries')+'</option><option value="purchase">'+(TR.purchases||'Purchases')+'</option><option value="payment">'+(TR.paymentsF||'Payments')+'</option><option value="adjusted">'+(TR.adjustmentsF||'Adjustments')+'</option><option value="received">Payment received</option></select></div><p id="historyCount" class="history-count"></p><ol id="searchResults" class="search-results"></ol></section></section><p class="ver">v100</p>';refreshMonth();globalSearch();
 }
 function setTab(name){var home=document.getElementById('homeView'),review=document.getElementById('reviewView'),set=document.getElementById('settingsView');if(!home||!review)return;home.hidden=name!=='home';review.hidden=name!=='review';if(set)set.hidden=name!=='settings';document.querySelectorAll('[data-tab]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-tab')===name)});if(name==='review'){refreshMonth();globalSearch()}}
 function csvCell(v){var s=String(v==null?'':v);if(typeof v==='string'&&/^[\t\r\n ]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
@@ -514,7 +514,7 @@ var _render=window.render;
 window.render=function(){applyLocal();_render();fixFooter();injectUI()};
 function fixFooter(){
  var ver=document.querySelector('.ver');if(!ver)return;
- ver.innerHTML='v99';
+ ver.innerHTML='v100';
  var lk2=document.getElementById('lk');if(lk2)lk2.addEventListener('click',function(e){e.preventDefault();try{localStorage.removeItem('rbh_k')}catch(x){}location.reload()});
  var lg2=document.getElementById('lg');if(lg2)lg2.addEventListener('click',function(e){e.preventDefault();try{localStorage.setItem('rbh_lang',HI?'en':'hi')}catch(x){}location.reload()});
 }
@@ -1840,6 +1840,93 @@ setInterval(function(){
     }
   }catch(e){}
 },1200);
+/* ===== v100: naye BILL par bhi SEND strip (WhatsApp purchase message) ===== */
+function rcBills(){
+  var out=[],today=new Date();today.setHours(0,0,0,0);
+  try{
+    var sentIds=rcSentIds();
+    (window.PARTIES||[]).forEach(function(p,idx){
+      (p.entries||[]).forEach(function(e){
+        if(e.type!=='maal')return;
+        var d=dateISO(e.date);if(!d)return;
+        var age=(today-d)/86400000;if(age>2)return;
+        var id=e.id||('B'+idx+'-'+d.getTime()+'-'+e.amount);
+        if(sentIds.indexOf(id)>=0)return;
+        out.push({id:id,idx:idx,name:p.name,amount:e.amount,date:e.date,ts:d.getTime()});
+      });
+    });
+    out.sort(function(a,b){return (b.ts||0)-(a.ts||0)});
+  }catch(e){}
+  return out;
+}
+function rcBillHTML(b){
+  var head='Naya bill \u2014 '+inr(b.amount)+' \u00b7 '+b.date;
+  var sub='Tap karke WhatsApp par bhejo (purchase message)';
+  return '<div data-rc-bill="'+b.idx+'" data-bill-id="'+esc(b.id)+'" style="margin:0 0 10px;display:flex;align-items:center;gap:10px;background:#eef4ff;border:1px solid #c3d6f7;border-radius:12px;padding:10px 12px;cursor:pointer">'
+   +'<span style="flex:1;min-width:0;font:600 13px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#14417a">'+head+'<br><small style="font-weight:500;color:#5b7794">'+sub+'</small></span>'
+   +'<b style="font:700 12px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#0b6b4f;white-space:nowrap">SEND \u203a</b>'
+   +'</div>';
+}
+function rcPaintAllV2(){
+  try{
+    var a=rcRecentLocal(),bs=rcBills();
+    var list=document.querySelectorAll('details.party');
+    for(var k=0;k<list.length;k++){
+      var dt=list[k],sum=dt.querySelector('summary');
+      var idx=sum?parseInt(sum.getAttribute('data-sup'),10):-1;
+      var p=(idx>=0&&window.PARTIES)?PARTIES[idx]:null;
+      if(!p)continue;
+      var rc=null;
+      for(var q=0;q<a.length;q++){if(a[q].name===p.name){rc=a[q];break}}
+      var bl=null;
+      for(var w=0;w<bs.length;w++){if(bs[w].idx===idx){bl=bs[w];break}}
+      var body=dt.querySelector('.p-body');
+      if(!body)continue;
+      var oldR=body.querySelector('[data-rc-b]'),oldB=body.querySelector('[data-rc-bill]');
+      if(!rc&&oldR&&oldR.parentNode)oldR.parentNode.removeChild(oldR);
+      if(!bl&&oldB&&oldB.parentNode)oldB.parentNode.removeChild(oldB);
+      if(rc&&(!oldR||oldR.getAttribute('data-rc-b')!==String(rc.id))){
+        if(oldR&&oldR.parentNode)oldR.parentNode.removeChild(oldR);
+        rcEnsurePend(rc);
+        body.insertAdjacentHTML('afterbegin',rcBannerLocal(rc));
+      }else if(!rc&&bl&&(!oldB||oldB.getAttribute('data-bill-id')!==String(bl.id))){
+        if(oldB&&oldB.parentNode)oldB.parentNode.removeChild(oldB);
+        body.insertAdjacentHTML('afterbegin',rcBillHTML(bl));
+      }
+    }
+  }catch(e){}
+}
+function rcPaintTopV2(){
+  try{
+    var host=document.getElementById('homeView');
+    if(!host)return;
+    var a=rcRecentLocal(),bs=rcBills();
+    var old=host.querySelector('[data-rc-top]');
+    var rc=a.length?a[0]:null,bl=(!rc&&bs.length)?bs[0]:null;
+    if(!rc&&!bl){if(old&&old.parentNode)old.parentNode.removeChild(old);return}
+    var key=rc?('r:'+rc.id):('b:'+bl.id);
+    if(old&&old.getAttribute('data-rc-key')===key)return;
+    if(old&&old.parentNode)old.parentNode.removeChild(old);
+    var html=rc?rcBannerLocal(rc):rcBillHTML(bl);
+    html=html.replace('data-rc-b=','data-rc-top=').replace('<div ','<div data-rc-key="'+esc(key)+'" ');
+    if(rc)rcEnsurePend(rc);
+    host.insertAdjacentHTML('afterbegin',html);
+  }catch(e){}
+}
+rcPaintAll=rcPaintAllV2;
+rcPaintTop=rcPaintTopV2;
+document.addEventListener('click',function(ev){
+  var el=ev.target&&ev.target.closest?ev.target.closest('[data-rc-bill]'):null;
+  if(!el)return;
+  try{
+    ev.preventDefault();
+    var idx=el.getAttribute('data-rc-bill'),id=el.getAttribute('data-bill-id');
+    rcMarkSent(id);
+    var btn=document.querySelector('[data-k="purchase"][data-i="'+idx+'"]');
+    if(btn)btn.click();
+    setTimeout(function(){try{rcPaint()}catch(e){}},400);
+  }catch(e){}
+},true);
 setInterval(function(){try{if(document.visibilityState==='visible')rcPaint()}catch(e){}},15000);
 
 /* ===== v96: pichhli synced master cache se turant numbers (network ka wait nahi) ===== */
